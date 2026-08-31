@@ -1,0 +1,31 @@
+# Vivado project/build artifacts
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/sources_1/bd/*/hdl/
+*.xpr
+*.jou
+*.log
+*.str
+.Xil/
+vivado*.jou
+vivado*.log
+webtalk*.log
+webtalk*.jou
+usage_statistics_webtalk.html
+usage_statistics_webtalk.xml
+
+# Xilinx SDK / Vitis workspace
+.metadata/
+RemoteSystemsTempFiles/
+*_bsp/
+*.sdk/
+SDK.log
+*_hw_platform/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
