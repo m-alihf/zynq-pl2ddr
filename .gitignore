@@ -23,7 +23,9 @@ RemoteSystemsTempFiles/
 *_bsp/
 *.sdk/
 SDK.log
-*_hw_platform/
+*_hw_platform*/
+Debug/
+Release/
 
 # OS / editor cruft
 .DS_Store

@@ -21,9 +21,27 @@ Writing the FPGA to that address would corrupt the code the ARM is currently run
 ```
 src/axi_ddr_writer.v        AXI4 Master — the heart of the project
 src/board_leds.xdc          status LED pins (currently commented out)
-sdk/main.c                  ARM-side program
+sdk/main.c                  ARM-side program (quick-reference copy)
+sdk/ddr_reader/             full Xilinx SDK application project (importable as-is)
+sdk/bsp_settings.mss        BSP configuration used for the ddr_reader_bsp (stdin/stdout, driver versions)
 scripts/build_project.tcl   unattended build of the whole project (optional)
 ```
+
+## Building the ARM application
+
+`sdk/ddr_reader/` is a complete Xilinx SDK 2019.1 application project (`.project`, `.cproject`,
+and `src/`), ready to import directly:
+
+1. Xilinx SDK → **File → Import → General → Existing Projects into Workspace** → point it at `sdk/ddr_reader`.
+2. Also create the matching BSP: **File → New → Board Support Package**, target `standalone`,
+   OS/driver versions per `sdk/bsp_settings.mss`, and set `stdin`/`stdout` to `ps7_uart_0` (see
+   the UART note below). Name it `ddr_reader_bsp` to match the project reference, or update
+   `sdk/ddr_reader/.cproject`'s BSP path if you name it differently.
+3. Build. The BSP itself isn't tracked in git — Xilinx regenerates it from the hardware platform
+   (`.hdf`/`.xsa`) each time, so committing it would just be stale, regenerable binary noise.
+
+`sdk/main.c` stays as a plain-text copy of the same code for quick reading without opening SDK —
+it's identical to `sdk/ddr_reader/src/helloworld.c`.
 
 ## Configurable parameters in `axi_ddr_writer.v`
 
